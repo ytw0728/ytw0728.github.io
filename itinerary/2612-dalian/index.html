@@ -285,6 +285,7 @@ h4{margin:16px 0 6px;font-size:15px}
 #map .fav.xs:not(.nt){opacity:.55}
 #map .fav.xs.hot{opacity:.9}
 #map .fav.nt{opacity:.95}
+#map .lh .flbl{display:none}
 #map.srch #favg,#map.srch .clyr,#map.srch .node,#map.srch .onode,#map.srch .opt{opacity:.28;transition:opacity .15s}
 #map.srch .eg{opacity:.12}
 #srl{pointer-events:none}
@@ -740,13 +741,13 @@ const render=()=>{const di=cur;let s=`<rect class="sea" x="-6000" y="-6000" widt
   const inDay=new Set();if(di>=0)D[di].nodes.forEach(n=>inDay.add(n.spot.id));
   const optKeys=new Map();if(di>=0)D[di].items.forEach(it=>(it.choices||[]).forEach(k=>{if(k!==it.p&&!inDay.has(spotOf[k].id))optKeys.set(k,it.node)}));
   let fs='';FAV.forEach(k=>{const p=P[k],[x,y]=G.tf(p.lng,p.lat),rd=recDay[k],on=di<0||rd===di,nt=p.cat==='night';
-    fs+=`<g class="fav${on?' cur':''}${nt?' nt':''}" data-fav="${k}" data-cl="m" data-fc="${shapeOf(p.cat)}" data-mc="${DAYC[rd]}" ${XY(x,y)}><g class="sc" fill="${DAYC[rd]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on||nt?6.5:5.5)}${(on&&di>=0)||nt?`<text class="flbl${nt?' ol':''}" y="18">${esc(sn(k))}</text>`:''}</g></g>`});
+    fs+=`<g class="fav${on?' cur':''}${nt?' nt':''}" data-fav="${k}" data-cl="m" data-fc="${shapeOf(p.cat)}" data-mc="${DAYC[rd]}" ${XY(x,y)}><g class="sc" fill="${DAYC[rd]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on||nt?6.5:5.5)}<text class="flbl${nt?' ol':''}" y="18">${esc(sn(k))}</text></g></g>`});
   (window.AIREC||[]).forEach(a=>{const p=P[a.p];if(!p||!p.lng)return;const [x,y]=G.tf(p.lng,p.lat),on=di<0||a.di===di;
-    fs+=`<g class="fav ai${on?' cur':''}" data-fav="${a.p}" data-cl="m" data-fc="${shapeOf(p.cat)} ai" data-mc="${AIC[a.di]}" ${XY(x,y)}><g class="sc" fill="${AIC[a.di]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on?6.5:5.5)}${on&&di>=0?`<text class="flbl" y="18">${esc(sn(a.p))}</text>`:''}</g></g>`});
+    fs+=`<g class="fav ai${on?' cur':''}" data-fav="${a.p}" data-cl="m" data-fc="${shapeOf(p.cat)} ai" data-mc="${AIC[a.di]}" ${XY(x,y)}><g class="sc" fill="${AIC[a.di]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on?6.5:5.5)}<text class="flbl" y="18">${esc(sn(a.p))}</text></g></g>`});
   window.PHARM.forEach(h=>h.items.forEach(k=>{const p=P[k],[x,y]=G.tf(p.lng,p.lat),on=di<0||p.days.includes(di),a=4.6,w=1.9;
-    fs+=`<g class="fav ph${on?' cur':''}" data-fav="${k}" data-cl="m" data-fc="pharm" data-mc="#1d9a5b" ${XY(x,y)}><g class="sc"><circle class="hit" r="14"/><rect x="-7" y="-7" width="14" height="14" rx="3.5" fill="#1d9a5b"/><path d="M${-w},${-a}h${2*w}v${a-w}h${a-w}v${2*w}h${w-a}v${a-w}h${-2*w}v${w-a}h${w-a}v${-2*w}h${a-w}z" fill="#fff" stroke="none"/>${on&&di>=0?`<text class="flbl" y="19">${esc(p.jd?'징동 · ':'')}${esc(sn(k))}</text>`:''}</g></g>`}));
+    fs+=`<g class="fav ph${on?' cur':''}" data-fav="${k}" data-cl="m" data-fc="pharm" data-mc="#1d9a5b" ${XY(x,y)}><g class="sc"><circle class="hit" r="14"/><rect x="-7" y="-7" width="14" height="14" rx="3.5" fill="#1d9a5b"/><path d="M${-w},${-a}h${2*w}v${a-w}h${a-w}v${2*w}h${w-a}v${a-w}h${-2*w}v${w-a}h${w-a}v${-2*w}h${a-w}z" fill="#fff" stroke="none"/><text class="flbl" y="19">${esc(p.jd?'징동 · ':'')}${esc(sn(k))}</text></g></g>`}));
   XK.forEach(k=>{if(ALLK.has(k))return;const p=P[k],[x,y]=G.tf(p.lng,p.lat),nt=p.cat==='night',col=KC[p.cat]||'#6b7b88';
-    fs+=`<g class="fav xs${nt?' nt':''}${p.area==='zs'||p.area==='dg'?' hot':''}" data-fav="${k}" data-cl="m" data-fc="${shapeOf(p.cat)}${p.cat==='cafe'?' cafe':''}" data-mc="${col}" ${XY(x,y)}><g class="sc" fill="${col}"><circle class="hit" r="13"/>${SH(shapeOf(p.cat),nt?6.5:4.8)}${nt?`<text class="flbl ol" y="18">${esc(sn(k))}</text>`:''}</g></g>`});
+    fs+=`<g class="fav xs${nt?' nt':''}${p.area==='zs'||p.area==='dg'?' hot':''}" data-fav="${k}" data-cl="m" data-fc="${shapeOf(p.cat)}${p.cat==='cafe'?' cafe':''}" data-mc="${col}" ${XY(x,y)}><g class="sc" fill="${col}"><circle class="hit" r="13"/>${SH(shapeOf(p.cat),nt?6.5:4.8)}<text class="flbl${nt?' ol':''}" y="18">${esc(sn(k))}</text></g></g>`});
   CHK.forEach(k=>{const p=P[k],[x,y]=G.tf(p.lng,p.lat),r=5.6,h=r*.866;
     fs+=`<g class="fav ch" data-fav="${k}" data-cl="c" data-fc="chain" data-mc="${KC.chain}" ${XY(x,y)}><g class="sc"><circle class="hit" r="12"/><path d="M${-r},0L${-r/2},${-h}H${r/2}L${r},0L${r/2},${h}H${-r/2}Z" fill="${KC.chain}"/><text class="flbl" y="16">${esc(CHB[p.brand].short)}</text></g></g>`});
   s+=`<g id="favg">${fs}</g>`;
@@ -802,13 +803,24 @@ const cluster=force=>{const sc=(svg.clientWidth||innerWidth)/vb.w;if(!force&&clS
       if(g.length>1)CLs.push({kind,m:g,x:g.reduce((s,o)=>s+o.x,0)/g.length,y:g.reduce((s,o)=>s+o.y,0)/g.length})})};
   run('[data-cl="p"]',46,'p');run('[data-cl="m"]',15,'m');run('[data-cl="c"]',13,'c');
   let hp='',hm2='';CLs.forEach((c,i)=>{c.m.forEach(o=>o.el.classList.add('clh'));const fo=c.m.every(o=>o.el.classList.contains('fo'));
-    if(c.kind==='p'){const col=c.m[0].el.dataset.mc,nm=memInfo(c.m[0].el).name;hp+=`<g class="clu p${fo?' fo':''}" data-clu="${i}" tabindex="0" role="button" aria-label="${esc(nm)} 외 ${c.m.length-1}곳" ${T(c.x,c.y)}><g class="sc"><circle class="hit" r="28"/><circle class="halo" r="25" fill="${col}"/><circle class="core" r="19" fill="${col}"/><text class="cn" y="5.5">${c.m.length}</text><text class="lbl" y="40">${esc(nm)} 외 ${c.m.length-1}</text></g></g>`}
+    if(c.kind==='p'){const col=c.m[0].el.dataset.mc,nm=memInfo(c.m[0].el).name;hp+=`<g class="clu p${fo?' fo':''}" data-clu="${i}" tabindex="0" role="button" aria-label="${esc(nm)} 외 ${c.m.length-1}곳" ${XY(c.x,c.y)}><g class="sc"><circle class="hit" r="28"/><circle class="halo" r="25" fill="${col}"/><circle class="core" r="19" fill="${col}"/><text class="cn" y="5.5">${c.m.length}</text><text class="lbl" y="40">${esc(nm)} 외 ${c.m.length-1}</text></g></g>`}
     else if(c.kind==='c'){const on=c.m.some(o=>o.el.classList.contains('fon')),r=on?9:6,h=r*.866;
-      hm2+=`<g class="clu m c${on?' cur':''}" data-clu="${i}" ${T(c.x,c.y)}><g class="sc"><circle class="hit" r="13"/><path d="M${-r},0L${-r/2},${-h}H${r/2}L${r},0L${r/2},${h}H${-r/2}Z" fill="${KC.chain}"/>${on?`<text class="cn s" y="3.3">${c.m.length}</text>`:''}</g></g>`}
+      hm2+=`<g class="clu m c${on?' cur':''}" data-clu="${i}" ${XY(c.x,c.y)}><g class="sc"><circle class="hit" r="13"/><path d="M${-r},0L${-r/2},${-h}H${r/2}L${r},0L${r/2},${h}H${-r/2}Z" fill="${KC.chain}"/>${on?`<text class="cn s" y="3.3">${c.m.length}</text>`:''}</g></g>`}
     else{const cs=new Set(c.m.map(o=>o.el.dataset.mc)),col=cs.size===1?[...cs][0]:'#6b7b88',on=c.m.some(o=>o.el.classList.contains('cur')||o.el.classList.contains('fon'));
-      hm2+=`<g class="clu m${on?' cur':''}" data-clu="${i}" ${T(c.x,c.y)}><g class="sc"><circle class="hit" r="14"/><circle r="8.5" fill="${col}"/><text class="cn s" y="3.3">${c.m.length}</text></g></g>`}});
+      hm2+=`<g class="clu m${on?' cur':''}" data-clu="${i}" ${XY(c.x,c.y)}><g class="sc"><circle class="hit" r="14"/><circle r="8.5" fill="${col}"/><text class="cn s" y="3.3">${c.m.length}</text></g></g>`}});
   const NS='http://www.w3.org/2000/svg',mk=(h)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','clyr');g.innerHTML=h;return g};
-  const fg=svg.querySelector('#favg');if(fg&&hm2)fg.after(mk(hm2));if(hp)svg.insertBefore(mk(hp),svg.querySelector('#fmk'))};
+  const fg=svg.querySelector('#favg');if(fg&&hm2)fg.after(mk(hm2));if(hp)svg.insertBefore(mk(hp),svg.querySelector('#fmk'));declut(sc,f)};
+const tw=(t,px)=>{let w=0;for(const ch of t)w+=ch.charCodeAt(0)>0x2e80?px:px*.56;return w+4};
+const declut=(sc,f)=>{svg.querySelectorAll('.lh').forEach(e=>e.classList.remove('lh'));const C=90,Gd=new Map(),lod=svg.dataset.lod;
+  const cells=(b,fn)=>{for(let i=Math.floor(b[0]/C);i<=Math.floor(b[2]/C);i++)for(let j=Math.floor(b[1]/C);j<=Math.floor(b[3]/C);j++)fn(i+','+j)};
+  const add=b=>cells(b,k=>{if(!Gd.has(k))Gd.set(k,[]);Gd.get(k).push(b)});
+  const hit=b=>{let h=false;cells(b,k=>{if(!h)for(const o of Gd.get(k)||[])if(b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]){h=true;break}});return h};
+  svg.querySelectorAll('[data-cl="p"]:not(.clh):not(.fx),.clu').forEach(el=>{const X=+el.dataset.x*sc,Y=+el.dataset.y*sc,m=el.classList.contains('clu')&&!el.classList.contains('p'),r=(m?10:22)*f;add([X-r,Y-r,X+r,Y+r]);
+    const l=el.querySelector('.lbl');if(l){const w=tw(l.textContent,12.5)*f/2,y=+(l.getAttribute('y')||36)*f;add([X-w,Y+y-12*f,X+w,Y+y+3*f])}});
+  const pr=el=>el.classList.contains('cur')?0:el.classList.contains('nt')?1:el.classList.contains('hot')?2:el.classList.contains('ai')?3:el.classList.contains('xs')?5:el.classList.contains('ph')?6:el.classList.contains('ch')?7:4;
+  const L=[...svg.querySelectorAll('#favg .fav:not(.clh):not(.fx)')].filter(el=>!((el.classList.contains('ph')||el.classList.contains('ch'))&&lod!=='2')).map(el=>({el,p:pr(el)})).sort((a,b)=>a.p-b.p);
+  L.forEach(({el})=>{const t=el.querySelector('.flbl');if(!t)return;const X=+el.dataset.x*sc,Y=+el.dataset.y*sc,w=tw(t.textContent,11.5)*f/2,y=+(t.getAttribute('y')||18)*f;
+    const b=[X-w,Y+y-10*f,X+w,Y+y+3*f];if(hit(b))el.classList.add('lh');else{add(b);const r=7*f;add([X-r,Y-r,X+r,Y+r])}})};
 const zoomClu=c=>{if(!c)return;const [W,H]=WH();const xs=c.m.map(o=>o.x),ys=c.m.map(o=>o.y);let dmin=1e9;const L=c.m.slice(0,60);
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const d=Math.hypot(L[i].x-L[j].x,L[i].y-L[j].y);if(d>1e-3)dmin=Math.min(dmin,d)}
   const bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
@@ -1085,11 +1097,20 @@ const near=(q,s)=>{const m=q.length,n=s.length;if(!m)return 0;let pv=new Array(n
   for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++){let v=Math.min(pv[j]+1,c[j-1]+1,pv[j-1]+(q[i-1]===s[j-1]?0:1));if(pp&&i>1&&j>1&&q[i-1]===s[j-2]&&q[i-2]===s[j-1])v=Math.min(v,pp[j-2]+1);c[j]=v}pp=pv;pv=c}
   return Math.min(...pv)};
 const ALIAS=[[/瑞幸|luckin/i,'luckin 루이싱 루이씽'],[/库迪|cotti/i,'cotti 쿠디'],[/霸王茶姬|chagee/i,'chagee 바왕차지 패왕차희'],[/喜茶|heytea/i,'heytea 시차 희차 헤이티'],[/塔斯汀/,'tastien 타스팅'],[/挞老记/,'타라오지'],
-  [/泡泡玛特|pop ?mart/i,'popmart 팝마트'],[/名创优品|miniso/i,'miniso 미니소'],[/阿迪达斯|adidas/i,'adidas 아디다스']];
+  [/泡泡玛特|pop ?mart/i,'popmart 팝마트'],[/名创优品|miniso/i,'miniso 미니소'],[/阿迪达斯|adidas/i,'adidas 아디다스'],
+  [/星海/,'싱하이 성해 xinghai'],[/老虎滩/,'라오후탄 노호탄 laohutan'],[/渔人码头/,'어인마두 어인부두 피셔맨스워프'],[/圣亚/,'성야 성아 sunasia'],[/莲花山/,'롄화산 연화산'],
+  [/周水子|机场/,'저우수이쯔 주수자 공항 airport'],[/中山广场/,'중산광장'],[/俄罗斯/,'러시아거리 러시아풍정가 러시아풍정거리'],[/东方水城/,'동방수성 동방베니스 베네치아 베니스 수상도시 하이창'],
+  [/东港/,'동강 둥강 동항'],[/东关街/,'동관가 동관제 둥관제 동관거리'],[/青泥洼桥/,'청니와교 칭니와차오 청니와'],[/新玛特/,'뉴마트 신마트 newmart'],[/柏威年/,'파빌리온 보웨이녠 백위년 pavilion'],
+  [/恒隆/,'헝룽 항룽 항륭 올림피아66 올림피아 olympia66'],[/罗斯福/,'루스벨트 루즈벨트 뤄쓰푸 roosevelt'],[/鲍师傅/,'바오스푸 포사부'],[/鲜芋仙/,'셴위셴 선우선 밋프레시 meetfresh'],
+  [/好利来/,'하오리라이 홀리랜드 holiland'],[/交大|交通大学/,'교통대 자오다 교대'],[/长兴里/,'창싱리 장싱리 장흥리'],[/青云街/,'청운지에 칭윈제 청운가'],[/光风街/,'광펑지에 광펑제 광풍가'],
+  [/南山/,'남산 난산'],[/万达/,'완다 wanda'],[/海底捞/,'하이디라오 haidilao'],[/星巴克/,'스타벅스 스벅 starbucks'],[/喜鼎/,'시딩 희정 xiding'],[/炉旺斋/,'루왕자이 루왕제'],
+  [/日本文化街|锦华/,'일본문화거리 일본풍정가 진화'],[/老街/,'라오제 옛거리'],[/凯丹/,'카이단 kaidan'],[/和平广场/,'허핑광장 화평광장'],[/西安路/,'시안루 서안로 시안로'],
+  [/胜利广场/,'승리광장'],[/友好广场/,'우호광장'],[/民主广场/,'민주광장'],[/天津街/,'천진가 톈진제'],[/黑石礁/,'헤이스자오 흑석초'],[/一二九/,'129가'],[/猫的天空之城/,'천공의성 고양이서점'],[/漫汤泉/,'만탕취안 온천']];
+const OLDKO={"shuicheng": "하이창 동방수성 (동방 베니스) 동방수성", "zsgc": "중산 광장 중산 광장", "russia": "러시아 거리 (러시아 풍정거리) 러시아 거리", "laojie": "다롄 라오제 (옛거리) 라오제 먹자골목", "newmart": "뉴마트 칭니와차오 본점 뉴마트", "bwn": "파빌리온 (보웨이녠 몰) 파빌리온", "sbux_bwn": "스타벅스 보웨이녠점", "dgj": "동관제 역사문화거리 동관제", "cat_dgj": "고양이의 천공의 성 서점 (동관제점) 고양이 서점", "guangfeng": "광펑제 광펑제", "qingyun": "칭윈제 칭윈제", "laohutan": "라오후탄 해양공원 라오후탄", "pinhai_lht": "핀하이러우 라오후탄·어인마두점 핀하이러우", "henglong": "헝룽 광장 (올림피아 66) 헝룽 광장", "adi_hl": "아디다스 헝룽점 아디다스", "mini_hl": "미니소 헝룽점 미니소", "sbux_hl": "스타벅스 헝룽 2호점", "xinghai": "싱하이 광장 (성해광장) 싱하이 광장", "nm_super": "뉴마트 슈퍼 헤이스자오점 뉴마트 슈퍼", "airport": "다롄 저우수이쯔 국제공항 공항", "changxing": "장싱리 시안루 야시장 장싱리 먹자골목", "luckin_hl": "루이싱 커피 헝룽점 루이싱", "arabica_hl": "%아라비카 헝룽점 %아라비카", "beili_rf": "베이리 엄마손 요리 뤄쓰푸점 베이리", "xh_rf": "시후인샹 뤄쓰푸점 시후인샹", "jiaoda": "자오다 야시장", "rsf": "뤄쓰푸(루스벨트) 광장 뤄쓰푸 광장", "ai_holiland": "하오리라이 카이단점 하오리라이", "ai_xianyuxian": "셴위셴 (토란 디저트) 셴위셴", "ai_zhaoji": "자오지 중국식 디저트 자오지 디저트", "ai_baoshifu": "바오스푸 베이커리 바오스푸", "ai_tanaka": "다나카 슈크림 공방 슈크림", "ai_lianhua": "롄화산 전망대 롄화산 전망대", "ai_xhpark": "싱하이 공원 싱하이 공원", "ai_shengya": "성야 해양세계 (아쿠아리움) 성야 아쿠아리움", "kikuten": "기쿠텐 일식 무한리필 기쿠텐"};
 let SIDX=null;
 const sIndex=()=>{if(SIDX)return SIDX;SIDX=Object.keys(P).filter(k=>P[k]&&P[k].ko).map(k=>{const p=P[k];
   const al=ALIAS.filter(([re])=>re.test(p.cn||'')||re.test(p.ko||'')).map(a=>a[1]).join(' ').split(' ').filter(Boolean);
-  const nm=[p.ko,SHORT[k]||'',p.cn,...al].map(norm).filter(Boolean);
+  const nm=[p.ko,SHORT[k]||'',p.cn,OLDKO[k]||'',...al].map(norm).filter(Boolean);
   const sub=[p.addr,p.ai,KN[p.cat],p.xs?XS[p.area].ko:'',p.xs?XS[p.area].alias||'':'',(window.PRICE||{})[k]?window.PRICE[k][1]:'',...D.flatMap(d=>d.items.filter(it=>it.base===k||(it.choices||[]).includes(k)).map(it=>it.what))].map(norm).filter(Boolean);
   return{k,nm,sub,nmj:nm.map(jamo),nmc:nm.map(chos),hd:p.lng?Math.min(...HOT.map(h=>dist(P[h[1]],p))):99}});return SIDX};
 const scoreOf=(e,raw)=>{let tk=String(raw).trim().split(/\s+/).map(norm).filter(Boolean);if(tk.length>1){const f=tk.filter(t=>!/^(대련|다롄|大连|dalian)$/.test(t));if(f.length)tk=f}if(tk.length>1){let t=0;for(const q of tk){const v=score1(e,q);if(!v)return 0;t+=v}return t/tk.length}return tk.length?score1(e,tk[0]):0};
@@ -1120,7 +1141,7 @@ const syncSR=fit=>{let g=svg.querySelector('#srl');const on=srOn();svg.classList
 const srow=(k,sc)=>{const p=P[k],oc=occOf(k);const sub=oc.length?'':p.xs?`${XS[p.area].ko}${p.area==='nt'?'':' · '+(KN[p.cat]||'장소')} · ${nearHotel(p)}`:p.cat==='chain'?`현지 체인 · ${nearHotel(p)}`:p.ai?`AI 추천 · ${p.ai}${recDay[k]!=null?` · ${recDay[k]+1}일차 근처`:''}`:p.cat==='pharm'?`약국 · ${p.dist||nearHotel(p)}`:`${KN[p.cat]||'장소'}${recDay[k]!=null?` · 가면 좋은 날 ${recDay[k]+1}일차`:''}`;
   return `<div class="srow"><button class="sm" data-sk="${esc(k)}"><b>${esc(p.ko)}</b><span lang="zh-CN">${esc(p.cn)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>${oc.length?`<div class="occ">${oc.map(o=>`<button data-occ="${o.di}-${o.idx}-${esc(k)}" style="--c:${DAYC[o.di]}"><b>${o.di+1}일차 ${o.it.t===o.it.end?hm(o.it.t):hm(o.it.t)+'–'+hm(o.it.end)}</b><span>${esc(o.it.what)}${o.c?' · 후보':''}</span></button>`).join('')}</div>`:''}</div>`};
 const sResults=q=>{const n=norm(q);if(!n)SRK=[];if(!n)return `<p class="meta">장소 이름을 한글·중국어·영어로 입력하세요. 초성(ㄹㅇㅅ)이나 일부만 써도, 오타가 조금 있어도 찾아요. 일정에 있는 곳은 며칠 몇 시에 가는지 함께 보여 줘요.</p>`;
-  const R=sIndex().map(e=>({e,s:scoreOf(e,q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(occOf(b.e.k).length>0)-(occOf(a.e.k).length>0)||(P[a.e.k].cat==='chain')-(P[b.e.k].cat==='chain')||a.e.hd-b.e.hd);
+  const R=sIndex().map(e=>({e,s:scoreOf(e,q)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||(occOf(b.e.k).length>0)-(occOf(a.e.k).length>0)||(P[a.e.k].cat==='chain')-(P[b.e.k].cat==='chain')||(P[a.e.k].cat!=='chain'?P[a.e.k].ko.length-P[b.e.k].ko.length:0)||a.e.hd-b.e.hd);
   if(!R.length){SRK=[];return `<p class="meta">'${esc(q)}'와 비슷한 장소가 없어요.</p>`}
   const top=R.slice(0,60);SRK=top.map(x=>x.e.k);return `<p class="meta">${R.length}곳${R.length>60?' 중 60곳':''}</p>`+top.map(x=>srow(x.e.k,x.s)).join('')};
 const searchPage=()=>`<div class="sbox"><input id="sq" type="search" placeholder="장소 이름 (한글·中文·초성)" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="${esc(lastQ)}"><button id="sqx" aria-label="검색어 지우기"${lastQ?'':' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="sres">${sResults(lastQ)}</div>`;
