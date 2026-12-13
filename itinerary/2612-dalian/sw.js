@@ -1,4 +1,4 @@
-const CACHE = 'dalian-2612-2aa8fd1c0a';
+const CACHE = 'dalian-2612-9f0951b9ce';
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 const FONT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
