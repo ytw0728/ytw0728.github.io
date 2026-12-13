@@ -652,6 +652,14 @@ const sn=k=>SHORT[k]||P[k].ko.replace(/\s*\(.*\)$/,'');
 const dist=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const travel=(a,b,by)=>{const km=dist(a,b)*1.35;return by==='walk'?{km,min:Math.max(3,Math.round(km/4.2*60))}:{km,min:Math.max(6,Math.round(km/22*60)+5)}};
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const webUrl=p=>p.lng?`https://uri.amap.com/marker?position=${p.lng},${p.lat}&name=${encodeURIComponent(p.cn)}&src=dalian-trip&coordinate=gaode&callnative=0`:`https://uri.amap.com/search?keyword=${encodeURIComponent(p.cn)}&city=210200&src=dalian-trip&callnative=0`;
+const isMob=()=>/Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+const openAmap=k=>{const p=P[k];if(!p.lng||!isMob()){window.open(webUrl(p),'_blank','noopener');return}
+  let gone=false;const off=()=>{gone=true};const vis=()=>{if(document.hidden)gone=true};
+  document.addEventListener('visibilitychange',vis);addEventListener('pagehide',off);addEventListener('blur',off);
+  setTimeout(()=>{document.removeEventListener('visibilitychange',vis);removeEventListener('pagehide',off);removeEventListener('blur',off);
+    if(!gone&&!document.hidden){toast('고덕 앱이 열리지 않아 웹 지도로 열게요');setTimeout(()=>{location.href=webUrl(p)},500)}},1800);
+  location.href=appUrl(p)};
 const appUrl=p=>p.lng?`amapuri://viewMap?lat=${p.lat}&lon=${p.lng}&poiname=${encodeURIComponent(p.cn)}&dev=0&sourceApplication=dalian-trip`:`https://uri.amap.com/search?keyword=${encodeURIComponent(p.cn)}&city=210200&src=dalian-trip&callnative=1`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ICP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>';
@@ -959,7 +967,7 @@ const priceRow=k=>{const v=(window.PRICE||{})[k];if(!v)return '';const won=(v[0]
 const infoRows=p=>`<div class="cprow"><div><small>고덕지도 이름</small><div lang="zh-CN" class="zh">${esc(p.cn)}</div></div><button class="cp" aria-label="이름 복사" data-copy="${esc(p.cn)}">${ICP}</button></div>
 ${p.addr?`<div class="cprow"><div><small>주소</small><div lang="zh-CN" class="ad">${esc(p.addr)}</div></div><button class="cp" aria-label="주소 복사" data-copy="${esc(p.addr)}">${ICP}</button></div>`:''}
 ${p.oh?`<div class="ohrow"><small>영업시간</small><b>${esc(p.oh)}</b></div>`:''}`;
-const acts=k=>`<a class="btn pri" href="${appUrl(P[k])}"${P[k].lng?'':' target="_blank" rel="noopener"'}>고덕 앱으로 열기</a><button class="btn" data-show="${esc(k)}">기사님께 보여주기</button>`;
+const acts=k=>`<a class="btn pri" href="${appUrl(P[k])}" data-amap="${esc(k)}"${P[k].lng?'':' target="_blank" rel="noopener"'}>고덕 앱으로 열기</a><button class="btn" data-show="${esc(k)}">기사님께 보여주기</button>`;
 const whenRow=(it,di)=>{const hw=hourAt(di,it.t);return `<div class="when"><b>${hm(it.t)}</b>${it.stay?`<span>${it.stay}분</span>`:''}<i style="--k:${KC[it.kind]}">${KN[it.kind]}</i>${hw?`<span class="tmp">${wxIcon(WC(hw[3]),'wi s')}${hw[1]}° · 체감 ${hw[2]}°</span>`:''}<button class="donebtn" data-done="${di}-${it.no-1}" aria-pressed="${isDone(di,it.no-1)}">${{d:'✓ 다녀옴',e:'✓ 먼저 다녀옴',s:'건너뜀'}[stOf(di,it.no-1)]||'다녀왔어요'}</button></div>`};
 const card=(k,it,di,opt={})=>{const p=P[k];const kind=it?it.kind:p.cat;const days=usedIn(k);
   return `<article class="pc">${it?whenRow(it,di):`<div class="when">${p.ai?`<i class="aitag">AI 추천 · ${esc(p.ai)}</i>`:`<i style="--k:${KC[kind]||KC.sight}">${KN[kind]||'장소'}</i>`}${p.r?`<span>고덕 ★${p.r}</span>`:''}${recDay[k]!==undefined?`<span>가면 좋은 날 ${recDay[k]+1}일차</span>`:''}</div>`}
@@ -1036,6 +1044,7 @@ const showMsg=()=>{$('#show').classList.add('msg');$('#showcn').textContent=PHQ.
 const show=k=>{$('#show').classList.remove('msg');const p=P[k];$('#showcn').textContent=p.cn;$('#showad').textContent=p.addr||'';$('#showko').textContent=p.ko;$('#show').hidden=false;guard();$('#showclose').focus()};
 $('#showclose').onclick=()=>{$('#show').hidden=true;unguard()};
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const ds=t.dataset;
+  if(ds.amap){e.preventDefault();openAmap(ds.amap);return}
   if(ds.done){const key=ds.done,[dd,ii]=key.split('-').map(Number);
     const fin=()=>{saveDone();if(dd===cur){render();applySel()}if(curPage)paint(curPage,shb.scrollTop);
       if(DONE[key]){const ni=nextIdx(dd);toast(ni>=0?`다음은 ${P[D[dd].items[ni].p].ko}`:dayDone(dd)?`${dd+1}일차 일정을 모두 마쳤어요`:'저장했어요')}};
