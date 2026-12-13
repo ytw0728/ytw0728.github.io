@@ -1,0 +1,33 @@
+{
+  "id": "/itinerary/2612-dalian/",
+  "name": "다롄 4박 5일 지도 가이드",
+  "short_name": "다롄 여행",
+  "description": "12/14–12/18 다롄 일정 지도",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111b24",
+  "theme_color": "#111b24",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
