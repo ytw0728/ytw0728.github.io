@@ -284,6 +284,7 @@ h4{margin:16px 0 6px;font-size:15px}
 #map .fav.ch{opacity:.32}
 #map .fav.xs:not(.nt){opacity:.55}
 #map .fav.xs.hot{opacity:.9}
+#map .fav.nt{opacity:.95}
 #map.srch #favg,#map.srch .clyr,#map.srch .node,#map.srch .onode,#map.srch .opt{opacity:.28;transition:opacity .15s}
 #map.srch .eg{opacity:.12}
 #srl{pointer-events:none}
@@ -565,7 +566,7 @@ hs_hh:{ko:'화성 산성훠궈 황허루점',cn:'华晟山城火锅(黄河路店
 beili_rf:{ko:'베이리 엄마손 요리 뤄쓰푸점',cn:'北李妈妈菜(大连罗斯福广场)',addr:'西安路139号大连罗斯福广场4F层',lng:121.58614,lat:38.913145,id:'B0G2AOCXGY',cat:'food',fav:1},
 xh_rf:{ko:'시후인샹 뤄쓰푸점',cn:'西湖印象(罗斯福广场店)',addr:'沙河口区西安路139号大连罗斯福广场4F层',lng:121.586732,lat:38.913096,id:'B019B13HUU',cat:'food',fav:1,note:'항저우 요리.'},
 xh_gx:{ko:'시후인샹 가오신 완다점',cn:'西湖印象(高新万达店)',addr:'甘井子区高新万达三楼3008B号商铺',lng:121.532725,lat:38.862525,id:'B0L15Z0CQ3',cat:'food',fav:1,note:'항저우 요리. 팝마트 완다점과 같은 몰.'},
-jiaoda:{ko:'자오다 야시장',cn:'交大夜市海鲜烧烤小吃大排档(交大小吃一条街店)',addr:'沙河口区西林街83号(交通大学地铁站A口步行170米)',lng:121.571742,lat:38.913801,id:'B0FFGIWTW7',cat:'night',fav:1},
+jiaoda:{ko:'교통대 야시장 (자오다)',cn:'交大夜市海鲜烧烤小吃大排档(交大小吃一条街店)',addr:'沙河口区西林街83号(交通大学地铁站A口步行170米)',lng:121.571742,lat:38.913801,id:'B0FFGIWTW7',cat:'night',fav:1},
 duck_xh:{ko:'신싱 오리구이 싱하이비안점',cn:'新兴传承烤鸭(龙湖·星海彼岸店)',addr:'甘井子区七贤路41-15号',lng:121.530386,lat:38.856355,id:'B0HK0CBNAM',cat:'food',fav:1},
 shangri:{ko:'샹그릴라 호텔',cn:'大连香格里拉大酒店',addr:'人民路66号',lng:121.65351,lat:38.925166,id:'B0FFK0XBQ2',cat:'stay',fav:1},
 newworld:{ko:'뉴월드 호텔',cn:'新世界酒店',addr:'人民路41号',lng:121.652271,lat:38.9236,id:'B019B0AUAP',cat:'stay',fav:1}
@@ -647,7 +648,7 @@ const DAYC=['#e5484d','#0a84ff','#e8590c','#12a594','#8e4ec6'];
 const AIC=['#ff0a3c','#005eff','#ff5a00','#00b386','#8a1cff'];
 const KC={stay:'#2b3f52',sight:'#0a84ff',shop:'#8e4ec6',food:'#e8590c',rest:'#0f9d8a',cafe:'#0f9d8a',night:'#c2410c',chain:'#a0703a',pharm:'#1d9a5b'};
 const KN={stay:'숙소',sight:'구경',shop:'쇼핑',food:'식사',rest:'휴식',cafe:'카페',night:'야시장',chain:'현지 체인',pharm:'약국'};
-const SHORT={fraser:'프레이저',castle:'더 캐슬',kaidan:'카이단 몰',cat_sc:'고양이 서점',cat_dgj:'고양이 서점',shuicheng:'동방수성',xiding_dg:'시딩 만두',zsgc:'중산 광장',russia:'러시아 거리',h1896:'1896 호텔',duck_lj:'오리구이',newmart:'뉴마트',adi_dl:'아디다스',pop_bwn:'파빌리온',luckin_bwn:'루이싱',luckin_hl:'루이싱',jinhua:'일본문화거리',dgj:'동관제',huasheng:'훠궈',nanshan:'남산 거리',lianlu:'롄루 해산물',qingyun:'칭윈제',guangfeng:'광펑제',laohutan:'라오후탄',yuren:'어인마두',pinhai_lht:'핀하이러우',mantang:'온천 스파',henglong:'헝룽 광장',adi_hl:'아디다스',mini_hl:'미니소',xinghai:'싱하이 광장',mingji:'카오위',nm_super:'뉴마트 슈퍼',pop_wd:'완다 팝마트',airport:'공항',tiantian:'톈톈위강',wanbao:'완바오',nsxyc:'남산 샤오위춘',xiaochuan:'샤오촨위춘',zihang:'쯔항 해산물',wanli:'완리 조기구이',duck_gw:'오리구이',yugong:'위궁마터우',haifeng:'하이펑쥐',jiefu:'창사 요리',rym_xh:'르웨밍',beili_kd:'베이리',pinhai_dg:'핀하이러우',luwang:'루왕자이',riyue:'르웨밍',muguet:'뮤게 카페',arabica_hl:'%아라비카',hdl_xa:'하이디라오',hs_hh:'화성 훠궈',beili_rf:'베이리',xh_rf:'시후인샹',xh_gx:'시후인샹',jiaoda:'자오다 야시장',duck_xh:'오리구이',shangri:'샹그릴라',newworld:'뉴월드',changxing:'장싱리 먹자골목',laojie:'라오제 먹자골목',shaohui:'사오후이 새우',hdl_dl:'하이디라오',fountain:'음악분수',yierjiu:'129가',chunxili:'춘시리',xiding_xh:'시딩 만두',bwn:'파빌리온',rsf:'뤄쓰푸 광장',zmcoffee:'ZM 커피',yymo:'와이와이마오',wanda:'완다 식당가',datree:'더 트리',pinweiju:'핀웨이쥐',qianchao:'첸차오 뷔페',kikuten:'기쿠텐',zhenbao:'전바오',hongye:'홍예 일식',ai_holiland:'하오리라이',ai_xianyuxian:'셴위셴',ai_zhaoji:'자오지 디저트',ai_talaoji:'에그타르트',ai_dilian:'에그타르트',ai_baoshifu:'바오스푸',ai_tanaka:'슈크림',ai_qianceng:'크레이프 케이크',ai_zhongyuan:'중위안 해산물',ai_jinma:'진마 국수',ai_fangcheng:'팡청 분식',ai_xiaowanzi:'타코야키',ai_lianhua:'롄화산 전망대',ai_zoo:'삼림동물원',ai_xhpark:'싱하이 공원',ai_shengya:'성야 아쿠아리움'};
+const SHORT={fraser:'프레이저',castle:'더 캐슬',kaidan:'카이단 몰',cat_sc:'고양이 서점',cat_dgj:'고양이 서점',shuicheng:'동방수성',xiding_dg:'시딩 만두',zsgc:'중산 광장',russia:'러시아 거리',h1896:'1896 호텔',duck_lj:'오리구이',newmart:'뉴마트',adi_dl:'아디다스',pop_bwn:'파빌리온',luckin_bwn:'루이싱',luckin_hl:'루이싱',jinhua:'일본문화거리',dgj:'동관제',huasheng:'훠궈',nanshan:'남산 거리',lianlu:'롄루 해산물',qingyun:'칭윈제',guangfeng:'광펑제',laohutan:'라오후탄',yuren:'어인마두',pinhai_lht:'핀하이러우',mantang:'온천 스파',henglong:'헝룽 광장',adi_hl:'아디다스',mini_hl:'미니소',xinghai:'싱하이 광장',mingji:'카오위',nm_super:'뉴마트 슈퍼',pop_wd:'완다 팝마트',airport:'공항',tiantian:'톈톈위강',wanbao:'완바오',nsxyc:'남산 샤오위춘',xiaochuan:'샤오촨위춘',zihang:'쯔항 해산물',wanli:'완리 조기구이',duck_gw:'오리구이',yugong:'위궁마터우',haifeng:'하이펑쥐',jiefu:'창사 요리',rym_xh:'르웨밍',beili_kd:'베이리',pinhai_dg:'핀하이러우',luwang:'루왕자이',riyue:'르웨밍',muguet:'뮤게 카페',arabica_hl:'%아라비카',hdl_xa:'하이디라오',hs_hh:'화성 훠궈',beili_rf:'베이리',xh_rf:'시후인샹',xh_gx:'시후인샹',jiaoda:'교통대 야시장',duck_xh:'오리구이',shangri:'샹그릴라',newworld:'뉴월드',changxing:'장싱리 먹자골목',laojie:'라오제 먹자골목',shaohui:'사오후이 새우',hdl_dl:'하이디라오',fountain:'음악분수',yierjiu:'129가',chunxili:'춘시리',xiding_xh:'시딩 만두',bwn:'파빌리온',rsf:'뤄쓰푸 광장',zmcoffee:'ZM 커피',yymo:'와이와이마오',wanda:'완다 식당가',datree:'더 트리',pinweiju:'핀웨이쥐',qianchao:'첸차오 뷔페',kikuten:'기쿠텐',zhenbao:'전바오',hongye:'홍예 일식',ai_holiland:'하오리라이',ai_xianyuxian:'셴위셴',ai_zhaoji:'자오지 디저트',ai_talaoji:'에그타르트',ai_dilian:'에그타르트',ai_baoshifu:'바오스푸',ai_tanaka:'슈크림',ai_qianceng:'크레이프 케이크',ai_zhongyuan:'중위안 해산물',ai_jinma:'진마 국수',ai_fangcheng:'팡청 분식',ai_xiaowanzi:'타코야키',ai_lianhua:'롄화산 전망대',ai_zoo:'삼림동물원',ai_xhpark:'싱하이 공원',ai_shengya:'성야 아쿠아리움'};
 const sn=k=>SHORT[k]||P[k].ko.replace(/\s*\(.*\)$/,'');
 const dist=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const travel=(a,b,by)=>{const km=dist(a,b)*1.35;return by==='walk'?{km,min:Math.max(3,Math.round(km/4.2*60))}:{km,min:Math.max(6,Math.round(km/22*60)+5)}};
@@ -738,8 +739,8 @@ const arrow=(c,col,cls='')=>`<g class="aw${cls}" transform="translate(${c.mx.toF
 const render=()=>{const di=cur;let s=`<rect class="sea" x="-6000" y="-6000" width="12000" height="12000"/>`+landSvg;
   const inDay=new Set();if(di>=0)D[di].nodes.forEach(n=>inDay.add(n.spot.id));
   const optKeys=new Map();if(di>=0)D[di].items.forEach(it=>(it.choices||[]).forEach(k=>{if(k!==it.p&&!inDay.has(spotOf[k].id))optKeys.set(k,it.node)}));
-  let fs='';FAV.forEach(k=>{const p=P[k],[x,y]=G.tf(p.lng,p.lat),rd=recDay[k],on=di<0||rd===di;
-    fs+=`<g class="fav${on?' cur':''}" data-fav="${k}" data-cl="m" data-fc="${shapeOf(p.cat)}" data-mc="${DAYC[rd]}" ${XY(x,y)}><g class="sc" fill="${DAYC[rd]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on?6.5:5.5)}${on&&di>=0?`<text class="flbl" y="18">${esc(sn(k))}</text>`:''}</g></g>`});
+  let fs='';FAV.forEach(k=>{const p=P[k],[x,y]=G.tf(p.lng,p.lat),rd=recDay[k],on=di<0||rd===di,nt=p.cat==='night';
+    fs+=`<g class="fav${on?' cur':''}${nt?' nt':''}" data-fav="${k}" data-cl="m" data-fc="${shapeOf(p.cat)}" data-mc="${DAYC[rd]}" ${XY(x,y)}><g class="sc" fill="${DAYC[rd]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on||nt?6.5:5.5)}${(on&&di>=0)||nt?`<text class="flbl${nt?' ol':''}" y="18">${esc(sn(k))}</text>`:''}</g></g>`});
   (window.AIREC||[]).forEach(a=>{const p=P[a.p];if(!p||!p.lng)return;const [x,y]=G.tf(p.lng,p.lat),on=di<0||a.di===di;
     fs+=`<g class="fav ai${on?' cur':''}" data-fav="${a.p}" data-cl="m" data-fc="${shapeOf(p.cat)} ai" data-mc="${AIC[a.di]}" ${XY(x,y)}><g class="sc" fill="${AIC[a.di]}"><circle class="hit" r="14"/>${SH(shapeOf(p.cat),on?6.5:5.5)}${on&&di>=0?`<text class="flbl" y="18">${esc(sn(a.p))}</text>`:''}</g></g>`});
   window.PHARM.forEach(h=>h.items.forEach(k=>{const p=P[k],[x,y]=G.tf(p.lng,p.lat),on=di<0||p.days.includes(di),a=4.6,w=1.9;
